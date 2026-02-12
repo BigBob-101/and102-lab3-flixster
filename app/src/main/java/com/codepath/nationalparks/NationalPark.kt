@@ -12,21 +12,22 @@ class NationalPark {
 
     // Name field
     @JvmField
-    @SerializedName("fullName")
+    @SerializedName("title")
     var name: String? = null
 
     // Description field
     @JvmField
-    @SerializedName("description")
+    @SerializedName("overview")
     var description: String? = null
 
-    // Location or State field
-    @JvmField
-    @SerializedName("states")
-    var location: String? = null
-
     //TODO parkImageUrl
+    @SerializedName("poster_path")
+    var posterpath: String? = null
 
+    // Convenience property to access the first image’s URL
+    val imageUrl: String? get() = posterpath?.let{
+        "https://image.tmdb.org/t/p/w500$it"
+    }
 
     //TODO-STRETCH-GOALS
 }
